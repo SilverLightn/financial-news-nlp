@@ -1,6 +1,8 @@
-# Financial news sentiment and duplicate leakage
+# Financial sentiment after removing split overlap
 
-Do character n-grams add anything to a word model when near copies of the same headline are removed from the evaluation split? This project uses public finance-related posts from [Twitter Financial News Sentiment](https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment) with bearish, bullish and neutral labels. The code was prepared with AI assistance. The evaluation can be reproduced locally.
+Near-duplicate financial posts make it easy to overstate how well a classifier generalizes. The audit found **46 exact** and **56 additional near** overlaps across the supplied splits. On the cleaned validation set, adding character n-grams lifted macro-F1 from **0.765 to 0.780**.
+
+The [Twitter Financial News Sentiment dataset](https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment) labels finance-related posts as bearish, bullish, or neutral. Code and write-up prepared with AI assistance.
 
 ## Run
 
@@ -14,9 +16,9 @@ The script downloads the two CSV splits at the pinned Hugging Face revision in `
 
 ## Experiment
 
-I compare a majority baseline with logistic regressions on word features, character features, and both together. The same text normalization masks URLs, cashtags, mentions, and numbers. Vectorizers are fit on training data. The supplied validation split is fixed, and the models use fixed hyperparameters.
+The benchmark compares the majority class with three logistic regressions: words, characters, and words plus characters. The same text normalization masks URLs, cashtags, mentions, and numbers. Vectorizers are fit on training data. The supplied validation split is fixed, and the models use fixed hyperparameters.
 
-For the overlap audit I hash character n-grams and find the closest training example by cosine similarity. I remove exact and near overlaps at a fixed threshold of 0.92 for the deduplicated slice. There are 46 exact overlaps and 56 additional near overlaps. Including duplicate and conflicting validation groups, the full audit reduces 2,388 labeled observations to 2,281. I also look at 147 cleaned examples containing cashtags unseen in training.
+The audit hashes character n-grams and finds the closest training example by cosine similarity. The cleaned slice excludes exact matches and pairs with similarity of at least 0.92. There are 46 exact overlaps and 56 additional near overlaps. Including duplicate and conflicting validation groups, the full audit reduces 2,388 labeled observations to 2,281. A separate slice contains 147 cleaned examples with cashtags absent from training.
 
 ## Macro-F1
 
