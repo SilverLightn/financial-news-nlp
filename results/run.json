@@ -1,0 +1,21 @@
+{
+  "original_train": 9543,
+  "unique_consistent_train": 9418,
+  "official_validation": 2388,
+  "exact_overlap": 46,
+  "additional_near_overlap": 56,
+  "deduplicated_validation": 2281,
+  "unseen_cashtags": 147,
+  "dataset_revision": "ccbe24de388e287beb92dd393a335c376b350ac3",
+  "train_sha256": "71aa99d0d37feced03c999ec23b5b25302c92f39d69b6acb0a37aa076c5420e8",
+  "validation_sha256": "31ea8274c98b52212daa68f2fb962811bf1913c1efe51b99765c8e2311806de6",
+  "paired_bootstrap_macro_f1_difference_ci95": [
+    0.0009983545088573745,
+    0.029158910673972693
+  ],
+  "deduplicated_validation_classes": {
+    "bearish": 328,
+    "bullish": 460,
+    "neutral": 1493
+  }
+}

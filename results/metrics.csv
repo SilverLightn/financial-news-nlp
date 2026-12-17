@@ -1,0 +1,13 @@
+slice,model,n,accuracy,macro_f1,log_loss
+official_validation,majority,2388,0.65577889,0.26403642,0.87842289
+official_validation,word_tfidf,2388,0.84505863,0.77436044,0.43595322
+official_validation,char_tfidf,2388,0.84505863,0.77319488,0.42819108
+official_validation,word_and_char,2388,0.85301508,0.78871629,0.40764529
+deduplicated,majority,2281,0.65453748,0.26373432,0.87942674
+deduplicated,word_tfidf,2281,0.83954406,0.76509892,0.44407734
+deduplicated,char_tfidf,2281,0.84085927,0.76572483,0.43602094
+deduplicated,word_and_char,2281,0.84787374,0.78036524,0.41728988
+unseen_cashtags,majority,147,0.58503401,0.24606581,0.95595474
+unseen_cashtags,word_tfidf,147,0.85714286,0.81878449,0.44162391
+unseen_cashtags,char_tfidf,147,0.83673469,0.79847672,0.40327738
+unseen_cashtags,word_and_char,147,0.87755102,0.85153105,0.39333037
