@@ -1,0 +1,10 @@
+slice,model,n,accuracy,macro_f1,log_loss
+official_validation,word_and_char,2388,0.85301508,0.78871629,0.40764529
+official_validation,frozen_minilm,2388,0.79020101,0.70474845,0.52631630
+official_validation,hybrid,2388,0.85385260,0.79747923,0.39099258
+deduplicated,word_and_char,2281,0.84787374,0.78036524,0.41728988
+deduplicated,frozen_minilm,2281,0.78562034,0.69714840,0.53213132
+deduplicated,hybrid,2281,0.84918895,0.79048422,0.40159284
+unseen_cashtags,word_and_char,147,0.87755102,0.85153105,0.39333037
+unseen_cashtags,frozen_minilm,147,0.76870748,0.70027495,0.58755585
+unseen_cashtags,hybrid,147,0.85714286,0.83159878,0.39376906

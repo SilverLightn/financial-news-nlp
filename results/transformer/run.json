@@ -1,0 +1,29 @@
+{
+  "dataset_revision": "ccbe24de388e287beb92dd393a335c376b350ac3",
+  "train_sha256": "71aa99d0d37feced03c999ec23b5b25302c92f39d69b6acb0a37aa076c5420e8",
+  "validation_sha256": "31ea8274c98b52212daa68f2fb962811bf1913c1efe51b99765c8e2311806de6",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_file": "onnx/model_quint8_avx2.onnx",
+  "max_length": 128,
+  "embedding_dimension": 384,
+  "logistic_C": 4.0,
+  "pooling": "attention-mask mean then L2 normalization",
+  "model_frozen": true,
+  "model_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+  "audit": {
+    "original_train": 9543,
+    "unique_consistent_train": 9418,
+    "official_validation": 2388,
+    "exact_overlap": 46,
+    "additional_near_overlap": 56,
+    "deduplicated_validation": 2281,
+    "unseen_cashtags": 147
+  },
+  "hybrid_vs_sparse_clean_macro_f1_difference_ci95": [
+    -0.006741526043971821,
+    0.026495000018607818
+  ],
+  "note": "The general-purpose pretraining corpus was not audited for overlaps with this dataset."
+}
