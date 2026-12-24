@@ -59,3 +59,21 @@ Calibration did not generalize better on this split. The fitted temperature incr
 | 50% | 48.8% | 96.1% |
 
 The accepted subset is not a random sample, so the accuracy increase is a coverage trade-off, not an increase in overall classification quality. Full metrics cover the official, cleaned and unseen-cashtag slices: [calibration](results/calibration/metrics.csv), [coverage/accuracy](results/calibration/selectivity.csv), [data hashes and split audit](results/calibration/run.json). The dataset lacks publication timestamps and price outcomes; confidence is about label prediction, not market return.
+
+## Do compact pretrained embeddings add value?
+
+A frozen, general-purpose [MiniLM-L6-v2 sentence transformer](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) supplies 384-dimensional embeddings via a pinned quantized ONNX artifact (23.0 MB). The model runs on an AVX2 CPU with no gradient updates. Inputs use the same normalized text as TF-IDF, with 128-token truncation, attention-mask mean pooling and L2 normalization. A logistic regression with fixed C=4 compares sparse word/character features, dense embeddings alone, and their concatenation. Only the deduplicated training rows (9,418) are used to fit the classifiers; the supplied validation split is evaluated using the original leakage audit. The general-purpose pretraining corpus was not independently audited for overlap with sentiment data.
+
+```bash
+python -m pip install -r requirements-transformer.txt
+python transformer_benchmark.py --threads 4
+python -m unittest -q
+```
+
+| Features | Clean macro-F1 (n=2,281) | Clean log loss | Unseen-cashtag F1 (n=147) |
+|---|---:|---:|---:|
+| Word + char | .7804 | .4173 | .8515 |
+| Frozen MiniLM | .6971 | .5321 | .7003 |
+| Sparse + dense | .7905 | .4016 | .8316 |
+
+The hybrid gives a modest point improvement on the cleaned slice (+0.0101 macro-F1), but a paired row bootstrap CI of approximately −.0067 to +.0265 includes zero and may be too narrow if related stories remain grouped. In particular, generalization to unseen cashtags did not improve. The compact neural model alone is weaker than TF-IDF; a larger model or fine-tuning is not automatically preferable. See [metrics](results/transformer/metrics.csv) and [pinned model/data hashes and parameters](results/transformer/run.json). The original text and model weights are fetched from the publishers and are not committed.
