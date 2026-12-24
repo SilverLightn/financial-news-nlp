@@ -1,0 +1,29 @@
+{
+  "dataset_revision": "ccbe24de388e287beb92dd393a335c376b350ac3",
+  "train_sha256": "71aa99d0d37feced03c999ec23b5b25302c92f39d69b6acb0a37aa076c5420e8",
+  "validation_sha256": "31ea8274c98b52212daa68f2fb962811bf1913c1efe51b99765c8e2311806de6",
+  "fit_count": 7534,
+  "calibration_count": 1848,
+  "temperature": 1.0970954256517973,
+  "outer_audit": {
+    "original_train": 9543,
+    "unique_consistent_train": 9418,
+    "official_validation": 2388,
+    "exact_overlap": 46,
+    "additional_near_overlap": 56,
+    "deduplicated_validation": 2281,
+    "unseen_cashtags": 147
+  },
+  "inner_audit": {
+    "original_train": 7534,
+    "unique_consistent_train": 7534,
+    "official_validation": 1884,
+    "exact_overlap": 0,
+    "additional_near_overlap": 36,
+    "deduplicated_validation": 1848,
+    "unseen_cashtags": 105
+  },
+  "fit_seed": 42,
+  "calibration_fraction": 0.2,
+  "note": "The original official validation split is not used to fit temperature or thresholds."
+}

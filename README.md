@@ -34,3 +34,28 @@ The combined model improves macro-F1 by 0.0153 over word-only on the cleaned sli
 ![Normalized confusion matrix](results/confusion_matrix.png)
 
 The dataset provides judgment labels and established train/validation splits. It has no publication-time field or realized price targets. This experiment evaluates sentiment classification. A price-prediction study would need timestamped news, alignment to the next executable session, and a comparison with price-only signals after costs.
+
+## Can confidence support abstention?
+
+The December 2026 extension tests temperature scaling and confidence-based abstention. The clean training pool is split 80/20 using a fixed stratified seed. Near-duplicate overlaps between the fit and calibration subsets are excluded from calibration. The combined word/character model fits 7,534 training rows; temperature and confidence thresholds are fitted using only the 1,848 remaining calibration rows. The original deduplicated validation split (2,281 rows) stays untouched for this fit. Scores below refer to a smaller fitted model, not the full-training classifier above.
+
+```bash
+python calibration.py
+python -m unittest -q
+```
+
+| Confidence model | Validation accuracy | Log loss | Multiclass Brier | Top-label ECE (10 bins) |
+|---|---:|---:|---:|---:|
+| Raw | .8378 | .4318 | .2361 | .0101 |
+| Temperature-scaled (T=1.097) | .8378 | .4341 | .2370 | .0215 |
+
+Calibration did not generalize better on this split. The fitted temperature increased log loss and ECE; no improvement claim is made. Confidence thresholds selected on the training-only calibration set nonetheless illustrate selective classification:
+
+| Target calibration coverage | Actual validation coverage, raw | Accuracy accepted, raw |
+|---|---:|---:|
+| 100% | 100.0% | 83.8% |
+| 90% | 89.9% | 88.1% |
+| 75% | 74.2% | 92.4% |
+| 50% | 48.8% | 96.1% |
+
+The accepted subset is not a random sample, so the accuracy increase is a coverage trade-off, not an increase in overall classification quality. Full metrics cover the official, cleaned and unseen-cashtag slices: [calibration](results/calibration/metrics.csv), [coverage/accuracy](results/calibration/selectivity.csv), [data hashes and split audit](results/calibration/run.json). The dataset lacks publication timestamps and price outcomes; confidence is about label prediction, not market return.

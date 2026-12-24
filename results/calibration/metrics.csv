@@ -1,0 +1,7 @@
+slice,method,n,accuracy,log_loss,brier_multiclass,ece_top_label_10_bins
+official_validation,raw,2388,0.84170854,0.42478288,0.23198482,0.01125690
+official_validation,temperature_scaled,2388,0.84170854,0.42749657,0.23310420,0.02376512
+deduplicated,raw,2281,0.83779044,0.43183999,0.23612699,0.01012890
+deduplicated,temperature_scaled,2281,0.83779044,0.43412872,0.23704791,0.02146564
+unseen_cashtags,raw,147,0.82993197,0.41559080,0.22710905,0.02867050
+unseen_cashtags,temperature_scaled,147,0.82993197,0.41975586,0.22920777,0.04789761
